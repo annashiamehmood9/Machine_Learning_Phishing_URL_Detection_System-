@@ -1,0 +1,8 @@
+Char n-gram TF-IDF of the host name + Logistic Regression (same 80/20 split)
+Vocabulary size: 290054 | fit time 15.8s
+Train acc 0.9360
+Accuracy  0.8804
+Precision 0.9203
+Recall    0.7884
+F1        0.8492
+ROC AUC   0.9319

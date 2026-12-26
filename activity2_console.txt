@@ -1,0 +1,149 @@
+
+======================================================================
+STAGE 1 - Load and inspect the data
+======================================================================
+Shape: (235795, 56)
+Missing values: 0
+Original label counts (1 = legitimate, 0 = phishing):
+label
+1    134850
+0    100945
+Duplicate URLs: 425
+
+======================================================================
+STAGE 2 - Clean the data
+======================================================================
+Rows after removing duplicate URLs: 235370
+is_phishing
+legitimate    134850
+phishing      100520
+Share starting with 'https://www.' -> legitimate: 1.000 | phishing: 0.024
+
+======================================================================
+STAGE 3 - Leakage check: one feature at a time
+======================================================================
+URLSimilarityIndex     alone gives accuracy 0.9967
+NoOfExternalRef        alone gives accuracy 0.9610
+LineOfCode             alone gives accuracy 0.9560
+IsHTTPS                alone gives accuracy 0.7925
+URLLength              alone gives accuracy 0.7509
+
+======================================================================
+STAGE 4 - Feature engineering (iteration 2: host name only)
+======================================================================
+Built 17 features for 235370 URLs in 5.9s
+
+======================================================================
+STAGE 5 - Split into training (80%) and test (20%) sets
+======================================================================
+TLD risk: out-of-fold for training rows, training mapping for test rows
+Test URLs with a TLD never seen in training (fallback used): 37
+Training set: (188296, 18) | phishing share 0.427
+Test set    : (47074, 18) | phishing share 0.427
+
+======================================================================
+STAGE 6 - Train and compare candidate algorithms
+======================================================================
+Logistic Regression  test acc 0.8419 | F1 0.7907 | fit 0.4s
+Naive Bayes          test acc 0.7402 | F1 0.5749 | fit 0.1s
+Decision Tree        test acc 0.8582 | F1 0.8083 | fit 0.5s
+KNN (k=7)            test acc 0.8481 | F1 0.8037 | fit 0.0s
+Random Forest        test acc 0.8637 | F1 0.8188 | fit 11.7s
+
+          Algorithm  Accuracy  Precision  Recall     F1  ROC AUC  Train acc   Fit s  Predict s
+Logistic Regression    0.8419     0.9092  0.6996 0.7907   0.8868     0.8448  0.4494     0.0077
+        Naive Bayes    0.7402     0.9542  0.4114 0.5749   0.8380     0.7415  0.0912     0.0141
+      Decision Tree    0.8582     0.9568  0.6997 0.8083   0.8954     0.8658  0.4700     0.0056
+          KNN (k=7)    0.8481     0.8968  0.7281 0.8037   0.8817     0.8547  0.0300     3.9525
+      Random Forest    0.8637     0.9476  0.7208 0.8188   0.9074     0.8865 11.7028     0.4763
+
+Random Forest classification report:
+              precision    recall  f1-score   support
+
+  legitimate     0.8234    0.9703    0.8908     26970
+    phishing     0.9476    0.7208    0.8188     20104
+
+    accuracy                         0.8637     47074
+   macro avg     0.8855    0.8456    0.8548     47074
+weighted avg     0.8764    0.8637    0.8601     47074
+
+Confusion matrix [[TN FP] [FN TP]]:
+ [[26169   801]
+ [ 5613 14491]]
+
+======================================================================
+STAGE 7 - Comparison: model using all 50 numeric dataset features
+======================================================================
+All features   : {'Accuracy': 1.0, 'Precision': 1.0, 'Recall': 1.0, 'F1': 1.0, 'ROC AUC': 1.0}
+Without URLSimilarityIndex: {'Accuracy': 0.9998, 'Precision': 0.9998, 'Recall': 0.9998, 'F1': 0.9998, 'ROC AUC': 1.0}
+Top features of the all-feature model:
+ URLSimilarityIndex    0.1789
+NoOfExternalRef       0.1705
+LineOfCode            0.1528
+NoOfSelfRef           0.1086
+NoOfImage             0.0853
+NoOfJS                0.0708
+HasSocialNet          0.0322
+NoOfCSS               0.0307
+
+======================================================================
+STAGE 8 - Testing with several different test sets
+======================================================================
+5-fold CV accuracy per fold: [0.8623 0.8628 0.8647 0.8637 0.8652]
+CV mean train acc 0.8864 | mean validation acc 0.8637 | std 0.0011
+Unseen-domain test rows: 48153 | shared domains: 0
+
+                                  Test   Rows  Accuracy  Precision  Recall     F1  ROC AUC
+          T1 Stratified hold-out (20%)  47074    0.8637     0.9476  0.7208 0.8188   0.9074
+            T2 5-fold cross-validation 188296    0.8637     0.9415  0.7260 0.8199   0.9063
+T3 Unseen websites (grouped by domain)  48153    0.8382     0.9466  0.6726 0.7864   0.9012
+      T4 Real-world mix (10% phishing)  29966    0.9454     0.7295  0.7210 0.7252   0.9049
+        T5 Noisy test data (5% jitter)  47074    0.8533     0.9209  0.7181 0.8069   0.8973
+
+======================================================================
+STAGE 9 - Fit diagnosis: train vs test, learning and validation curves
+======================================================================
+Random Forest train accuracy 0.8858 | test accuracy 0.8637 | gap 0.0220
+Decision tree depth vs (train, test) accuracy:
+  depth    2: train 0.7925  test 0.7930  gap -0.0005
+  depth    4: train 0.8132  test 0.8126  gap 0.0006
+  depth    6: train 0.8461  test 0.8436  gap 0.0026
+  depth    8: train 0.8567  test 0.8523  gap 0.0044
+  depth   12: train 0.8730  test 0.8537  gap 0.0193
+  depth   16: train 0.8878  test 0.8495  gap 0.0382
+  depth   20: train 0.9015  test 0.8455  gap 0.0560
+  depth   30: train 0.9347  test 0.8272  gap 0.1075
+  depth none: train 0.9495  test 0.8161  gap 0.1333
+Learning curve (rows, train, validation):
+    2000  0.9107  0.8432
+    4000  0.8972  0.8475
+   10000  0.8985  0.8530
+   20000  0.8955  0.8559
+   30000  0.8936  0.8570
+   40000  0.8914  0.8572
+
+======================================================================
+STAGE 10 - Threshold choice for the security team
+======================================================================
+ Threshold  Precision  Recall     F1  Missed phishing  False alarms
+       0.3     0.8490  0.7853 0.8159             4316          2807
+       0.4     0.9109  0.7467 0.8207             5092          1468
+       0.5     0.9476  0.7208 0.8188             5613           801
+       0.6     0.9696  0.6989 0.8123             6053           441
+       0.7     0.9824  0.6822 0.8052             6389           246
+
+Top 10 features (Random Forest, URL-only):
+ tld_risk             0.3786
+n_subdomains         0.0845
+n_dots_host          0.0745
+host_entropy         0.0744
+digits_in_host       0.0700
+digit_ratio_host     0.0557
+host_len             0.0549
+tld_len              0.0471
+letter_ratio_host    0.0436
+vowel_ratio_host     0.0280
+
+Average time to check ONE URL (features + prediction): 9.7 ms over 300 URLs
+
+Model and figures saved.

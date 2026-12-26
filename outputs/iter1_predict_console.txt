@@ -1,0 +1,18 @@
+Loaded saved model outputs/iter1_phish_rf.joblib: RandomForestClassifier with 200 trees and 29 features
+URL                                                                        Risk  Verdict     Expected
+--------------------------------------------------------------------------------------------------------
+https://www.google.com/search?q=machine+learning                           1.00  PHISHING    legitimate
+https://en.wikipedia.org/wiki/Phishing                                     0.98  PHISHING    legitimate
+https://www.daraz.pk/smartphones/                                          1.00  PHISHING    legitimate
+https://www.bbc.co.uk/news/technology                                      0.99  PHISHING    legitimate
+https://github.com/scikit-learn/scikit-learn                               1.00  PHISHING    legitimate
+https://www.hbl.com/personal/cards                                         1.00  PHISHING    legitimate
+http://paypal-account-verify.secure-login-update.xyz/webscr?cmd=login      1.00  PHISHING    phishing
+http://192.168.45.10/bank/login.php?user=confirm                           1.00  PHISHING    phishing
+https://meezan-bank-online-unlock.firebaseapp.com/verify                   1.00  PHISHING    phishing
+http://free-bonus-easypaisa-lucky-draw.top/claim?id=88231                  1.00  PHISHING    phishing
+http://appleid.apple.com.account-locked.gq/signin                          1.00  PHISHING    phishing
+http://secure01-hbl-billing.web.app/update/password                        1.00  PHISHING    phishing
+--------------------------------------------------------------------------------------------------------
+Correct on 6 of 12 hand-made test URLs (genuine 0 of 6, phishing 6 of 6)
+Average time per URL: 8.8 ms

@@ -1,0 +1,5 @@
+digraph L { rankdir=LR; node [fontname="DejaVu Sans", fontsize=10, shape=box, style=rounded, color="#6e1f2f", fontcolor="#2b2b2b"]; edge [color="#8c6b72", fontname="DejaVu Sans", fontsize=9];
+subgraph cluster_s { label="Supervised"; fontname="DejaVu Sans"; color="#b9a9ac"; fontcolor="#6e1f2f"; s1 [label="Inputs + correct labels"]; s2 [label="Model learns mapping"]; s3 [label="Predict label\nfor new input"]; s1->s2->s3; }
+subgraph cluster_u { label="Unsupervised"; fontname="DejaVu Sans"; color="#b9a9ac"; fontcolor="#6e1f2f"; u1 [label="Inputs only"]; u2 [label="Model finds structure"]; u3 [label="Groups / patterns"]; u1->u2->u3; }
+subgraph cluster_r { label="Reinforcement"; fontname="DejaVu Sans"; color="#b9a9ac"; fontcolor="#6e1f2f"; r1 [label="Agent"]; r2 [label="Environment"]; r1->r2 [label="action"]; r2->r1 [label="state + reward"]; }
+}

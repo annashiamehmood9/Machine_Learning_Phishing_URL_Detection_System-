@@ -1,0 +1,7 @@
+Collection bias check on the cleaned data (235370 URLs: 134850 legitimate, 100520 phishing)
+------------------------------------------------------------------------
+Check                                        Legitimate     Phishing
+Starts with https://www.                          1.000        0.024
+Has a path after the domain name                  0.000        0.284
+------------------------------------------------------------------------
+Values are shares of each class (1.000 = 100 percent).

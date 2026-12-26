@@ -1,0 +1,7 @@
+digraph P { rankdir=TB; nodesep=0.5; node [shape=box, style="rounded", fontname="DejaVu Sans", fontsize=10, color="#6e1f2f", fontcolor="#2b2b2b"]; edge [color="#8c6b72"];
+A [label="1. Data source\nPhiUSIIL CSV\n235,795 URLs"]; B [label="2. Cleaning\nremove 425 duplicates\nflip label to 1 = phishing"];
+C [label="3. Leakage and\nbias checks"]; D [label="4. Feature engineering\n17 host-name features\n+ TLD risk score"];
+E [label="5. Split\n80% train / 20% test\nstratified"]; F [label="6. Train and compare\nLR, NB, DT, KNN, RF"];
+G [label="7. Test\n5 test sets +\n12 new URLs"]; H [label="8. Evaluate\nfit, metrics,\nthreshold"]; I [label="9. Deploy\npredict_url.py\nrisk score + verdict", style="rounded,filled,bold", fillcolor="#6e1f2f", fontcolor="white"];
+{rank=same; A->B->C;} {rank=same; D->E->F;} {rank=same; G->H->I;} C->D; F->G; H -> D [label="iteration 2", style=dashed, fontsize=9, fontname="DejaVu Sans"];
+}

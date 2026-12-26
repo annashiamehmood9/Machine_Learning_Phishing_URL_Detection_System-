@@ -1,0 +1,18 @@
+digraph T { rankdir=LR; nodesep=0.12; ranksep=0.35; node [shape=box, style="rounded", fontname="DejaVu Sans", fontsize=15, color="#6e1f2f", fontcolor="#2b2b2b", margin="0.12,0.05"]; edge [color="#8c6b72"];
+ML [label="Machine\nLearning", style="rounded,filled,bold", fillcolor="#6e1f2f", fontcolor="white", fontsize=17];
+SL [label="Supervised\nLearning\n(labelled data)", style="rounded,filled", fillcolor="#f4ecee"]; UL [label="Unsupervised\nLearning\n(no labels)", style="rounded,filled", fillcolor="#f4ecee"]; RL [label="Reinforcement\nLearning\n(rewards)", style="rounded,filled", fillcolor="#f4ecee"]; OT [label="Other\napproaches", style="rounded,filled", fillcolor="#f4ecee"];
+ML -> {SL UL RL OT};
+C [label="Classification"]; R [label="Regression"]; SL -> {C R};
+c1 [label="KNN, SVM,\nLogistic Regression,\nDecision Tree,\nRandom Forest, Naive Bayes", shape=note]; C -> c1;
+r1 [label="Linear and Polynomial\nRegression, Decision Tree\nRegression, Support\nVector Regression", shape=note]; R -> r1;
+CL [label="Clustering"]; DR [label="Dimensionality\nReduction"]; AS [label="Association\nRules"]; UL -> {CL DR AS};
+cl1 [label="K-Means, Hierarchical, DBSCAN", shape=note]; CL -> cl1;
+dr1 [label="PCA, t-SNE, Autoencoders", shape=note]; DR -> dr1;
+as1 [label="Apriori, FP-Growth", shape=note]; AS -> as1;
+VB [label="Value-based"]; PB [label="Policy-based"]; RL -> {VB PB};
+vb1 [label="Q-Learning, SARSA,\nDeep Q-Network", shape=note]; VB -> vb1;
+pb1 [label="REINFORCE (policy\ngradient), Actor-Critic", shape=note]; PB -> pb1;
+SS [label="Semi-supervised"]; SF [label="Self-supervised"]; OT -> {SS SF};
+ss1 [label="Self-training, Label Propagation", shape=note]; SS -> ss1;
+sf1 [label="Masked language models\n(BERT), Contrastive learning", shape=note]; SF -> sf1;
+}
